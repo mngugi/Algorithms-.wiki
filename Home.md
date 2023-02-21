@@ -8,13 +8,9 @@ Algorithm is a sequence of steps that describe how a problem can be solved.Every
 **Categories of Algorithms**
 
     Search − search an item in a data structure.
-
     Sort −   sort items in a certain order.
-
     Insert − insert item in a data structure.
-
     Update − update an existing item in a data structure.
-
     Delete − delete an existing item from a data structure.
     
     ---
@@ -68,4 +64,4 @@ The second part the smaller problems are solved and added together to produce th
 
 **Merge Sort**
 
-
+Algorithm Animations and Visualizations Refer to [Algoanim](http://algoanim.ide.sk/index.php?page=categories&cat=6) 
