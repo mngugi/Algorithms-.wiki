@@ -54,3 +54,10 @@ print(factorial)
 
 ```
 ---
+### Divide and Conquer Algorithm
+In this case, divide the algorithm into two parts.
+The first part divides the problem into smaller subproblems of the same type.
+The second part the smaller problems are solved and added together to produce the final solution 
+**Examples are**
+`Merge Sort and Quick Sort`
+
