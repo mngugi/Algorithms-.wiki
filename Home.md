@@ -66,6 +66,7 @@ The second part the smaller problems are solved and added together to produce th
 uses the divide and conquer principle and repeatedly breaks down a list into several sublists until each sublist 
 consists of a single element and then merges the sublists in a sorted manner. In simple terms the first process to break down a list
 of elements until it cannot be divided anymore e.g., take a list of 4 elements 9,4,5,3
+```
 Divide:
 1.0 [9,4,5,3] -> [9,4] | [5,3]. Give it index positions (index: [element]) that are 0:[9],1:[4],2:[5],3:[3]
    Divide:
@@ -79,6 +80,9 @@ Divide:
         index 0 = 4 
         Index +=1 
 Merge: In the merge, step compare 9 and 4 and allocate the smaller element into index 0. i.e if 
+
+```
+
  
 Algorithm Animations and Visualizations Refer to [Algoanim](http://algoanim.ide.sk/index.php?page=categories&cat=6) 
 
