@@ -32,6 +32,11 @@ Step 7 − STOP
 
 ```
 ---
+
+### Recursive Algorithm
+
+An algorithm that calls it self repeatedly.
+
 **Algorithm to Find Factorial Number**
 
 ```
@@ -60,4 +65,7 @@ The first part divides the problem into smaller subproblems of the same type.
 The second part the smaller problems are solved and added together to produce the final solution 
 **Examples are**
 `Merge Sort and Quick Sort`
+
+**Merge Sort**
+
 
