@@ -67,6 +67,7 @@ uses the divide and conquer principle and repeatedly breaks down a list into sev
 consists of a single element and then merges the sublists in a sorted manner. In simple terms the first process to break down a list
 of elements until it cannot be divided anymore e.g., take a list of 4 elements 9,4,5,3
 ```
+**Both Left and Right side of the list**
 Divide:
 1.0 [9,4,5,3] -> [9,4] | [5,3]. Give it index positions (index: [element]) that are 0:[9],1:[4],2:[5],3:[3]
    Divide:
