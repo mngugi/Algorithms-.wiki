@@ -126,5 +126,46 @@ This implementation uses a recursive divide-and-conquer approach, where the orig
 Note that this implementation assumes that the input array contains comparable elements, such as integers or floating-point numbers. If the array contains objects or other data types that cannot be compared using the <= operator, you may need to modify the merge function accordingly.
  
 Algorithm Animations and Visualizations Refer to [Algoanim](http://algoanim.ide.sk/index.php?page=categories&cat=6) 
+## Implementation using Python
+```
+arr = [9, 4, 5, 3]
+
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    
+    middle = len(arr) // 2
+    left = merge_sort(arr[0:middle])
+    right = merge_sort(arr[middle:len(arr)])
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = 0
+    j = 0
+    
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i = i + 1
+        else:
+            result.append(right[j])
+            j = j + 1
+    
+    while i < len(left):
+        result.append(left[i])
+        i = i + 1
+    
+    while j < len(right):
+        result.append(right[j])
+        j = j + 1
+    
+    return result
+
+sorted_arr = merge_sort(arr)
+print(sorted_arr)
+
+
+```
 
 **Quick Sort**
