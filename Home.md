@@ -86,17 +86,44 @@ Comparison:
 2.1 -> Next, you compare the elements pointed to by i and j again. Now A[1] = 4 is smaller than B[0] = 5, so you allocate A[1] into C and advance j to the next element in B.
     -> continue this process until all elements have been merged into C, and obtain the resulting sorted      array [3,4,5,9]
 
-3.0 In this step perform a comparison between the elements:
-    if ([9] <= [4]):
-        Index 0 = 9
-        Index +=1
-    else
-        index 0 = 4 
-        Index +=1 
-Merge: In the merge, step compare 9 and 4 and allocate the smaller element into index 0. i.e if 
+3.0 Pseudo Code:
+function merge_sort(arr):
+    if length(arr) <= 1:
+        return arr
+    
+    middle = length(arr) / 2
+    left = merge_sort(arr[0:middle])
+    right = merge_sort(arr[middle:length(arr)])
+    return merge(left, right)
+
+function merge(left, right):
+    result = []
+    i = 0
+    j = 0
+    
+    while i < length(left) and j < length(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i = i + 1
+        else:
+            result.append(right[j])
+            j = j + 1
+    
+    while i < length(left):
+        result.append(left[i])
+        i = i + 1
+    
+    while j < length(right):
+        result.append(right[j])
+        j = j + 1
+    
+    return result
+
 
 ```
+This implementation uses a recursive divide-and-conquer approach, where the original input array is repeatedly divided into smaller sub-arrays until each sub-array contains only one element. These sub-arrays are then merged back together in sorted order. The merge function is responsible for merging two sorted sub-arrays into a single sorted array.
 
+Note that this implementation assumes that the input array contains comparable elements, such as integers or floating-point numbers. If the array contains objects or other data types that cannot be compared using the <= operator, you may need to modify the merge function accordingly.
  
 Algorithm Animations and Visualizations Refer to [Algoanim](http://algoanim.ide.sk/index.php?page=categories&cat=6) 
 
