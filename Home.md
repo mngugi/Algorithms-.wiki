@@ -17,16 +17,18 @@ Algorithm is a sequence of steps that describe how a problem can be solved.Every
 ## BIG O
 
 BIG O describes the computational complexity of an algorithm. This has two parts:
-1. Time Complexity 
+1. Time Complexity. 
 2. Space Complexity.
 
+
+---
     
 ### Algorithm to Add 2 numbers and Print Results
 
 ```HTML
 Step 1 − Start a program. /** Write program title and purpose **/
 Step 2 − declare three integers. a, b & c. /**int, float or double **/
-Step 3 − define values of a & b. /** a,b,c are variables difine value types **/
+Step 3 − define values of a & b. /** a,b,c are variables that define value types **/
 Step 4 − add values of a & b . /**(a+b)**/
 Step 5 − store output of step 4 to c. /**c=(a+b)**/
 Step 6 − print c. /**println("Answer", +c )**/
@@ -37,7 +39,7 @@ Step 7 − STOP
 
 ### Recursive Algorithm
 
-An algorithm that calls it self repeatedly.
+An algorithm that calls itself repeatedly.
 
 **Algorithm to Find Factorial Number**
 
@@ -64,7 +66,7 @@ print(factorial)
 ### Divide and Conquer Algorithm
 In this case, divide the algorithm into two parts.
 The first part divides the problem into smaller subproblems of the same type.
-The second part the smaller problems are solved and added together to produce the final solution 
+In the second part the smaller problems are solved and added together to produce the final solution 
 **Examples are**
 `Merge Sort and Quick Sort`
 
