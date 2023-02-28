@@ -14,6 +14,12 @@ Algorithm is a sequence of steps that describe how a problem can be solved.Every
     Delete − delete an existing item from a data structure.
     
     ---
+## BIG O
+
+BIG O describes the computational complexity of an algorithm. This has two parts:
+1. Time Complexity 
+2. Space Complexity.
+
     
 ### Algorithm to Add 2 numbers and Print Results
 
