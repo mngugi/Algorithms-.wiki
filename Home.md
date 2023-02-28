@@ -22,12 +22,13 @@ BIG O describes the computational complexity of an algorithm. This has two parts
 
 Complexity is defined by a function that can change with the input.
 Examples 
-`O(n)`
-`O(n^2)`
-`O(2^n)`
-`O(log⁡n)`
-`O(n⋅m)`
-    
+```css
+O(n)
+O(n^2)
+O(2^n)
+O(log⁡n)
+O(n⋅m)
+```    
 **O(n)** - This time complexity represents linear time, which means the running time of an algorithm is directly proportional to the size of the input data. As the input size increases, the running time also increases at a linear rate.
 
 Example: Linear search in an array where each element is compared with the target element one by one. In the worst case scenario, where the target element is the last element or not present in the array, the algorithm will need to check all elements in the array. The time complexity of this algorithm is O(n).
