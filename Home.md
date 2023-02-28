@@ -17,9 +17,36 @@ Algorithm is a sequence of steps that describe how a problem can be solved.Every
 ## BIG O
 
 BIG O describes the computational complexity of an algorithm. This has two parts:
-1. Time Complexity. 
-2. Space Complexity.
+1. Time Complexity. Amount of time an algorithm needs to run relative to the input. 
+2. Space Complexity. Memory space is allocated by the algorithm relative to the input size.
 
+Complexity is defined by a function that can change with the input.
+Examples 
+`O(n)`
+`O(n^2)`
+`O(2^n)`
+`O(log⁡n)`
+`O(n⋅m)`
+    
+**O(n)** - This time complexity represents linear time, which means the running time of an algorithm is directly proportional to the size of the input data. As the input size increases, the running time also increases at a linear rate.
+
+Example: Linear search in an array where each element is compared with the target element one by one. In the worst case scenario, where the target element is the last element or not present in the array, the algorithm will need to check all elements in the array. The time complexity of this algorithm is O(n).
+
+**O(n^2)** - This time complexity represents quadratic time, which means the running time of an algorithm grows exponentially with the input size. It is commonly seen in algorithms that involve nested loops.
+
+Example: Bubble Sort, where the algorithm iterates through the array multiple times, comparing and swapping adjacent elements until the array is sorted. The time complexity of this algorithm is O(n^2).
+
+**O(2^n)** - This time complexity represents exponential time, which means the running time of an algorithm grows at a very fast rate as the input size increases. It is commonly seen in algorithms that generate all possible subsets or permutations.
+
+Example: The Subset Sum problem, where the algorithm generates all possible subsets of the input set and checks if their sum is equal to the target sum. The time complexity of this algorithm is O(2^n).
+
+**O(log⁡n)** - This time complexity represents logarithmic time, which means the running time of an algorithm grows at a slower rate than linear time. It is commonly seen in algorithms that divide the input data into halves at each step.
+
+Example: Binary Search, where the algorithm searches for a target element in a sorted array by repeatedly dividing the array in half until the target element is found. The time complexity of this algorithm is O(log⁡n).
+
+**O(n⋅m)** - This time complexity represents the time that grows proportionally to the product of two input sizes. It is commonly seen in algorithms that involve nested loops over different input sizes.
+
+Example: Matrix Multiplication, where the algorithm multiplies two matrices by taking the dot product of each row in the first matrix with each column in the second matrix. The time complexity of this algorithm is O(n⋅m⋅p), where n, m, and p are the dimensions of the matrices being multiplied. In the case of two square matrices of size n, the time complexity would be O(n^3).
 
 ---
     
