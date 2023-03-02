@@ -205,3 +205,12 @@ print(sorted_arr)
 ```
 
 **Quick Sort**
+
+
+---
+
+### Binary Search
+
+Binary Search is an algorithm 
+
+
