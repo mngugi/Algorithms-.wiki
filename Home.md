@@ -49,8 +49,191 @@ Example: Binary Search, where the algorithm searches for a target element in a s
 
 Example: Matrix Multiplication, where the algorithm multiplies two matrices by taking the dot product of each row in the first matrix with each column in the second matrix. The time complexity of this algorithm is O(n⋅m⋅p), where n, m, and p are the dimensions of the matrices being multiplied. In the case of two square matrices of size n, the time complexity would be O(n^3).
 
+**NB**
+
+# Understanding Big O Notation and Growth Rates
+
+Big O notation is used to describe the efficiency of an algorithm in terms of how its runtime (or space usage) grows as the input size increases.
+
+## Key Idea: Keeping the Fastest Growing Term  
+When analyzing time complexity, we only keep the term that grows the fastest as the input size (**n**) increases and discard lower-order terms and constants.
+
+### Example:  
+If an algorithm has a time complexity expressed as:
+
+\[
+T(n) = 5n^2 + 3n + 7
+\]
+
+For small values of **n**, the terms **3n** and **7** may contribute to execution time, but as **n** becomes very large, the **n²** term dominates because it grows the fastest.
+
+Thus, in Big O notation, we express this as:
+
+\[
+O(n^2)
+\]
+
+We ignore constants (like **5**) because Big O notation focuses on **asymptotic behavior**, meaning how the function behaves for large values of **n**.
+
+---
+
+## General Rule for Simplification  
+
+### 1️⃣ Drop Constants  
+**Example:**  
+\[
+O(5n) \Rightarrow O(n)
+\]  
+Multiplicative constants don’t affect growth rate.
+
+### 2️⃣ Keep the Dominant Term  
+**Example:**  
+\[
+O(n^2 + n) \Rightarrow O(n^2)
+\]  
+since **n²** grows faster than **n**.
+
+### 3️⃣ Ignore Lower-Order Terms  
+**Example:**  
+\[
+O(n^3 + 100n^2 + 50n + 10) \Rightarrow O(n^3)
+\]  
+
+**Why Do We Do This?**
+
+- In algorithm analysis, we focus on how the execution time scales with input size.
+- Lower-order terms and constants become negligible for large 𝑛
+- This helps us compare algorithms effectively without unnecessary details.
+---
+
+This approach helps in quickly estimating the performance of an algorithm without unnecessary details. 🚀
+
+# 📌 Understanding Big O Notation: More Examples
+
+Big O notation describes how an algorithm’s runtime (or space usage) grows as the input size **n** increases. Below are examples of how we simplify and interpret Big O complexities.
+
+---
+
+## 1️⃣ Example: Ignoring Lower-Order Terms  
+Suppose we analyze an algorithm and determine that its time complexity is:
+
+\[
+T(n) = 4n^3 + 3n^2 + 2n + 5
+\]
+
+- The dominant term is **n³** because it grows the fastest as **n** increases.  
+- The terms **3n²**, **2n**, and **5** become insignificant compared to **n³** for large **n**.  
+- The constant coefficient **4** is ignored.  
+
+✅ **Final Big O notation:**  
+\[
+O(n^3)
+\]
+
+---
+
+## 2️⃣ Example: Dropping Constants  
+An algorithm runs in:
+
+\[
+T(n) = 500n + 1000
+\]
+
+- The **constant multiplier** (500) does not affect the growth rate.  
+- The **constant term** (1000) is ignored because it does not grow with **n**.  
+
+✅ **Final Big O notation:**  
+\[
+O(n)
+\]
+
+---
+
+## 3️⃣ Example: Logarithmic Complexity  
+If an algorithm has time complexity:
+
+\[
+T(n) = 3\log n + 2
+\]
+
+- The term **log n** dominates for logarithmic algorithms.  
+- The **coefficient 3** and **constant 2** are ignored.  
+
+✅ **Final Big O notation:**  
+\[
+O(\log n)
+\]
+
+---
+
+## 4️⃣ Example: Nested Loops (Multiplication Rule)  
+Consider a nested loop scenario:
+
+```python
+for i in range(n):      # Runs n times
+    for j in range(n):  # Runs n times for each i
+        print(i, j)
+
+```
+## 📌 Summary Table of Growth Rates
+
+| **Big O Notation**  | **Name**               | **Example Algorithm**                        |
+|---------------------|----------------------|---------------------------------------------|
+| **O(1)**           | Constant Time        | Accessing an element in an array           |
+| **O(log n)**       | Logarithmic Time     | Binary search                              |
+| **O(n)**           | Linear Time          | Iterating through an array                 |
+| **O(n log n)**     | Linearithmic Time    | Merge Sort, Quick Sort (best case)         |
+| **O(n²)**          | Quadratic Time       | Nested loops (e.g., Bubble Sort)           |
+| **O(2ⁿ)**          | Exponential Time     | Recursive Fibonacci                        |
+| **O(n!)**          | Factorial Time       | Traveling Salesman Problem                 |
+
+
 ---
     
+```python
+factorial = 1
+for i in range(1, 6):
+    factorial = factorial * i
+
+print(factorial)
+
+```
+**Example 5: Sequential Loops (Addition Rule)**
+```python
+for i in range(n):  # Runs n times
+    print(i)
+
+for j in range(n):  # Runs n times
+    print(j)
+
+```
+## Sequential Loops: Addition Rule
+
+The first loop runs **O(n)**.  
+The second loop runs **O(n)**.  
+
+Since they run sequentially, we **add** their complexities:  
+\[
+O(n) + O(n) = O(2n)
+\]
+Since Big O notation ignores constants, we drop **2**, simplifying to:  
+\[
+O(n)
+\]
+
+---
+
+## Example 6: Exponential Complexity
+
+Consider an algorithm with the following **recursive function**:
+
+```python
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+```
+---
 ### Algorithm to Add 2 numbers and Print Results
 
 ```HTML
@@ -82,14 +265,7 @@ Step 7 - Output the value of "factorial" to the user.
 
 ```
 
-```python
-factorial = 1
-for i in range(1, 6):
-    factorial = factorial * i
 
-print(factorial)
-
-```
 ---
 ### Divide and Conquer Algorithm
 In this case, divide the algorithm into two parts.
@@ -312,3 +488,140 @@ like 1 /2 are ignored in Big O notation (again, see chapter 4 for the full
 discussion), so you just write O(n × n) or O(n 2).
 
 ```
+**Big O of 1**
+```python 
+import tkinter as tk
+
+root = tk.Tk()
+root.geometry('400x400')
+root.resizable(True, True)
+
+label = tk.Label(root, text="", justify="left", background='yellow', font=("calibri", 10))
+label.pack(pady=10)
+
+num_one = 30
+num_two = 60
+
+def total_sum():
+    total = num_one + num_two
+    label.config(text=total)
+
+def sum_difference():
+    difference = num_one - num_two
+    label.config(text=difference)
+
+    if difference < 0:
+        label.config(text=f"Warning: Difference is negative: {difference}", background='yellow')
+    else:
+        label.config(text="Difference is positive or zero", background='white')
+
+def product():
+    result = num_one * num_two
+    label.config(text=result)
+
+def quotient():
+    if num_two == 0:
+        label.config(text="Error: Division by zero", background='red')
+    else:
+        result = num_one / num_two
+        label.config(text=result)
+
+# Dictionary to map button labels to their functions
+operations = {
+    "Total Sum": total_sum,
+    "Sum Difference": sum_difference,
+    "Product": product,   # Fixed case
+    "Quotient": quotient  # Fixed case
+}
+
+# Creating buttons dynamically
+for text, func in operations.items():
+    tk.Button(root, text=text, command=func).pack(pady=5)
+
+root.mainloop()
+
+
+```
+**Big O Complexity Analysis of Your Tkinter Code**
+
+Let's break down the complexity of each function and determine the overall Big O notation.
+
+1️⃣ Analyzing Each Function
+(a) `total_sum()`
+```python
+
+def total_sum():
+    total = num_one + num_two  # O(1)
+    label.config(text=total)   # O(1)
+```
+
+✅ Big O Complexity: O(1)
+
+Addition of two numbers is constant time.
+Updating the label is also O(1), since it's a simple operation.
+
+(b) `sum_difference()`
+```python
+
+def sum_difference():
+    difference = num_one - num_two  # O(1)
+    label.config(text=difference)   # O(1)
+
+    if difference < 0:
+        label.config(text=f"Warning: Difference is negative: {difference}", background='yellow')  # O(1)
+    else:
+        label.config(text="Difference is positive or zero", background='white')  # O(1)
+```
+✅ Big O Complexity: O(1)
+
+The subtraction operation is constant time.
+The if condition check is O(1).
+Updating the label is O(1), whether the difference is negative or not.
+(c) `product()`
+```python
+
+def product():
+    result = num_one * num_two  # O(1)
+    label.config(text=result)   # O(1)
+```
+
+✅ Big O Complexity: O(1)
+
+Multiplication of two numbers is O(1).
+Updating the label is O(1).
+(d) `quotient()`
+```python
+
+def quotient():
+    if num_two == 0:  # O(1)
+        label.config(text="Error: Division by zero", background='red')  # O(1)
+    else:
+        result = num_one / num_two  # O(1)
+        label.config(text=result)   # O(1)
+```
+✅ Big O Complexity: O(1)
+
+Division operation is constant time.
+if condition is O(1).
+Updating the label is O(1).
+2️⃣ Button Creation Loop
+```python
+
+for text, func in operations.items():
+    tk.Button(root, text=text, command=func).pack(pady=5)  # O(1) per iteration
+```
+✅ Big O Complexity: O(n), where n is the number of operations (4 buttons).
+
+
+Since the number of buttons is fixed (n = 4), this technically remains O(1) in practical terms.
+If more buttons were dynamically added, it would scale as O(n).
+3️⃣ Overall Complexity
+The entire program consists of constant-time operations (arithmetic operations, condition checks, UI updates), with the exception of button creation, which is O(n).
+
+Since n is small and fixed in this case, the overall Big O complexity of the program remains:
+
+🔹 O(1) (Constant Time) in practical terms.
+🔹 If buttons were dynamically added based on user input, it could become O(n).
+
+✅ Final Verdict:
+The code runs in constant time O(1), as every function executes in constant time, and the loop creating buttons is limited to a small fixed number.
