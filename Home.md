@@ -604,6 +604,7 @@ def quotient():
 Division operation is constant time.
 if condition is O(1).
 Updating the label is O(1).
+
 2️⃣ Button Creation Loop
 ```python
 
@@ -615,13 +616,16 @@ for text, func in operations.items():
 
 Since the number of buttons is fixed (n = 4), this technically remains O(1) in practical terms.
 If more buttons were dynamically added, it would scale as O(n).
+
 3️⃣ Overall Complexity
 The entire program consists of constant-time operations (arithmetic operations, condition checks, UI updates), with the exception of button creation, which is O(n).
 
 Since n is small and fixed in this case, the overall Big O complexity of the program remains:
 
-🔹 O(1) (Constant Time) in practical terms.
-🔹 If buttons were dynamically added based on user input, it could become O(n).
+
+- 🔹 O(1) (Constant Time) in practical terms.
+- 🔹 If buttons were dynamically added based on user input, it could become O(n).
 
 ✅ Final Verdict:
+
 The code runs in constant time O(1), as every function executes in constant time, and the loop creating buttons is limited to a small fixed number.
